@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roman KC | Interactive Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-alt: #0f1626;
+      --card: rgba(20, 27, 45, 0.78);
+      --card-hover: rgba(28, 38, 63, 0.9);
+      --primary: #00f2fe;
+      --secondary: #4facfe;
+      --gold: #fbbf24;
+      --silver: #cbd5e1;
+      --bronze: #d97706;
+      --accent-red: #ff4d6d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6.5rem 8% 2.5rem;
+    }
+
+    .badge {
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.38rem 1.15rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      animation: glowPulse 2.5s infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.25); }
+      50% { box-shadow: 0 0 18px 2px rgba(0, 242, 254, 0.2); }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-wrap {
+      font-size: clamp(1.1rem, 2.3vw, 1.65rem);
+      color: var(--muted);
+      min-height: 2.3rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      background: var(--primary);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.85rem 1.8rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #090d16;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 242, 254, 0.32);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 8%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.3rem;
+    }
+
+    /* Interactive Tilt & Glow Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background: var(--card-hover);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.55rem 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.25s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #090d16;
+      border-color: var(--primary);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      font-weight: 600;
+      background: rgba(0, 242, 254, 0.14);
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .bar {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 0.9rem;
+    }
+
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+    }
+
+    /* Interactive Medal Tally */
+    .tally-summary {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .pill:hover,
+    .pill.active-medal {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      background: rgba(0, 242, 254, 0.1);
+    }
+
+    .gold { color: var(--gold); }
+    .silver { color: var(--silver); }
+    .bronze { color: var(--bronze); }
+
+    .medal-list {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.7rem;
+    }
+
+    .m-badge {
+      font-size: 0.78rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 8px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Interactive 04. Favorite Celebrities & Artists */
+    .icon-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .icon-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 22px rgba(0, 242, 254, 0.2);
+    }
+
+    .icon-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.45rem;
+      line-height: 1.55;
+    }
+
+    .icon-footer {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .like-btn {
+      background: rgba(255, 77, 109, 0.15);
+      border: 1px solid rgba(255, 77, 109, 0.4);
+      color: #ff8fa3;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .like-btn.liked {
+      background: var(--accent-red);
+      color: #fff;
+      border-color: var(--accent-red);
+    }
+
+    .spotlight-panel {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, rgba(20, 27, 45, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      padding: 1.6rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .roster-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .roster-pill {
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      color: var(--primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .roster-pill:hover,
+    .roster-pill.active-star {
+      background: var(--primary);
+      color: #090d16;
+    }
+
+    /* Career Box */
+    .career-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+    }
+
+    .career-switch {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .career-opt {
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s;
+    }
+
+    .career-opt.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #090d16;
+      border-color: transparent;
+    }
+
+    .career-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nepal-note {
+      background: rgba(220, 20, 60, 0.12);
+      border: 1px solid rgba(220, 20, 60, 0.4);
+      padding: 1.2rem;
+      border-radius: 14px;
+    }
+
+    /* Interactive Console & Quiz */
+    .term {
+      background: #05080f;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .term-top {
+      background: #1e293b;
+      padding: 0.75rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .term-body {
+      padding: 1.3rem;
+      font-family: monospace;
+    }
+
+    .term-out {
+      min-height: 120px;
+      white-space: pre-line;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .cmd-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .cmd {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: monospace;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .cmd:hover {
+      background: #38bdf8;
+      color: #05080f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 8%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 768px) {
+      .career-grid,
+      .spotlight-panel {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <div class="logo">ROMAN.KC</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#interests">Skills & Comics</a></li>
+      <li><a href="#medals">Medals</a></li>
+      <li><a href="#icons">Favorites</a></li>
+      <li><a href="#vision">Future</a></li>
+      <li><a href="#console">Console</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">Nepal • Class 8 • Coder • Athlete • Manhwa & Manhua Reader</div>
+    <h1>Hi, I'm <span>Roman KC</span></h1>
+    <div class="typing-wrap"><span id="typed"></span><span class="cursor">|</span></div>
+    <div class="btn-row">
+      <a href="#medals" class="btn btn-primary">Medal Tally (14)</a>
+      <a href="#icons" class="btn btn-outline">Favorite Icons</a>
+      <a href="#vision" class="btn btn-outline">Future Goals</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="sec-title">01. About Me</h2>
+    <p class="sec-sub">Core details from my student and athletic life in Nepal.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="label">Age & Birth Date</div>
+        <div class="val">14 Years Old</div>
+        <p style="color:var(--muted);font-size:0.9rem;">Born September 9, 2012</p>
+      </div>
+      <div class="card">
+        <div class="label">School & Grade</div>
+        <div class="val">Class 8</div>
+        <p style="color:var(--muted);font-size:0.9rem;">Global Collegiate School</p>
+      </div>
+      <div class="card">
+        <div class="label">Country</div>
+        <div class="val">Nepal</div>
+        <p style="color:var(--muted);font-size:0.9rem;">Student athlete & young coder</p>
+      </div>
+      <div class="card">
+        <div class="label">Free Days</div>
+        <div class="val">Manhwa & Manhua</div>
+        <p style="color:var(--muted);font-size:0.9rem;">Eastern comics after moving on from anime</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2 class="sec-title">02. Skills, Sports & Reading</h2>
+    <p class="sec-sub">Filter what I do on the computer, on the field, and on free days.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterCards('all', this)">All (8)</button>
+      <button class="tab-btn" onclick="filterCards('tech', this)">Tech & Coding</button>
+      <button class="tab-btn" onclick="filterCards('sport', this)">Outdoor & Track Sports</button>
+      <button class="tab-btn" onclick="filterCards('comics', this)">Manhwa & Manhua</button>
+    </div>
+    <div class="grid" id="interest-grid">
+      <div class="card" data-cat="tech">
+        <span class="tag">Coding</span>
+        <h3>HTML</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Building structured, interactive web pages from scratch.</p>
+        <div class="bar"><div class="fill" style="width:85%"></div></div>
+      </div>
+      <div class="card" data-cat="tech">
+        <span class="tag">Coding</span>
+        <h3>Python</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Writing scripts, logic, and problem-solving code.</p>
+        <div class="bar"><div class="fill" style="width:80%"></div></div>
+      </div>
+      <div class="card" data-cat="tech">
+        <span class="tag">Computer</span>
+        <h3>Computer Proficiency</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Comfortable using computers for school, coding, and research.</p>
+        <div class="bar"><div class="fill" style="width:92%"></div></div>
+      </div>
+      <div class="card" data-cat="sport">
+        <span class="tag">Outdoor Sport</span>
+        <h3>Football</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Competitive team matches with 4 silver medals earned.</p>
+        <div class="bar"><div class="fill" style="width:95%"></div></div>
+      </div>
+      <div class="card" data-cat="sport">
+        <span class="tag">Outdoor Sport</span>
+        <h3>Basketball</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Fast-paced court games and outdoor athletic play.</p>
+        <div class="bar"><div class="fill" style="width:88%"></div></div>
+      </div>
+      <div class="card" data-cat="sport">
+        <span class="tag">Sport</span>
+        <h3>Badminton</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Duo champion with 1 gold medal on the court.</p>
+        <div class="bar"><div class="fill" style="width:90%"></div></div>
+      </div>
+      <div class="card" data-cat="sport">
+        <span class="tag">Track & Field</span>
+        <h3>Track & Field Athletics</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">100m sprint, 4x100m relay, long jump & triple jump.</p>
+        <div class="bar"><div class="fill" style="width:93%"></div></div>
+      </div>
+      <div class="card" data-cat="comics">
+        <span class="tag">Reading</span>
+        <h3>Manhwa & Manhua</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">Spending most free days reading Eastern comics after growing out of watching anime.</p>
+        <div class="bar"><div class="fill" style="width:94%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="medals">
+    <h2 class="sec-title">03. Medal Tally & Achievements</h2>
+    <p class="sec-sub">Click a medal filter pill below to highlight events by medal type (3 Gold, 7 Silver, 4 Bronze = 14 Total).</p>
+    <div class="tally-summary">
+      <button class="pill active-medal" onclick="filterMedals('all', this)">All (14 Medals)</button>
+      <button class="pill" onclick="filterMedals('gold', this)"><span class="gold">3 Gold</span></button>
+      <button class="pill" onclick="filterMedals('silver', this)"><span class="silver">7 Silver</span></button>
+      <button class="pill" onclick="filterMedals('bronze', this)"><span class="bronze">4 Bronze</span></button>
+    </div>
+    <div class="grid" id="medal-grid">
+      <div class="card" data-medals="silver">
+        <h3>Football</h3>
+        <div class="medal-list"><span class="m-badge silver">4 Silver</span></div>
+      </div>
+      <div class="card" data-medals="gold bronze">
+        <h3>100m Race</h3>
+        <div class="medal-list"><span class="m-badge gold">1 Gold</span><span class="m-badge bronze">1 Bronze</span></div>
+      </div>
+      <div class="card" data-medals="gold silver">
+        <h3>4x100m Relay</h3>
+        <div class="medal-list"><span class="m-badge gold">1 Gold</span><span class="m-badge silver">1 Silver</span></div>
+      </div>
+      <div class="card" data-medals="gold silver bronze">
+        <h3>Long Jump</h3>
+        <div class="medal-list"><span class="m-badge gold">1 Gold</span><span class="m-badge silver">2 Silver</span><span class="m-badge bronze">1 Bronze</span></div>
+      </div>
+      <div class="card" data-medals="silver">
+        <h3>Triple Jump</h3>
+        <div class="medal-list"><span class="m-badge silver">1 Silver</span></div>
+      </div>
+      <div class="card" data-medals="gold">
+        <h3>Badminton Duo</h3>
+        <div class="medal-list"><span class="m-badge gold">1 Gold</span></div>
+      </div>
+      <div class="card" data-medals="bronze">
+        <h3>Table Tennis</h3>
+        <div class="medal-list"><span class="m-badge bronze">2 Bronze</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="icons">
+    <h2 class="sec-title">04. Favorite Celebrities & Artists</h2>
+    <p class="sec-sub">Filter by category, click any card or individual star name to inspect their spotlight, or hit the respect button.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterIcons('all', this)">All Categories</button>
+      <button class="tab-btn" onclick="filterIcons('football', this)">Football</button>
+      <button class="tab-btn" onclick="filterIcons('mma', this)">MMA</button>
+      <button class="tab-btn" onclick="filterIcons('boxing', this)">Boxing</button>
+      <button class="tab-btn" onclick="filterIcons('music', this)">Music Artists</button>
+    </div>
+
+    <div class="grid" id="icon-grid">
+      <div class="card icon-card selected" data-icon-cat="football" onclick="selectCategory('football', this)">
+        <div>
+          <span class="tag">Football</span>
+          <h3>CR7 & Pogba</h3>
+          <p class="icon-desc">Cristiano Ronaldo represents relentless work ethic, explosive speed, and clutch goal-scoring at the highest level. Paul Pogba brings flair, vision, and creative midfield control that make watching football exciting.</p>
+        </div>
+        <div class="icon-footer">
+          <span style="color:var(--primary);">Click to inspect stars →</span>
+          <button class="like-btn" onclick="toggleRespect(event, this)">Respect (0)</button>
+        </div>
+      </div>
+
+      <div class="card icon-card" data-icon-cat="mma" onclick="selectCategory('mma', this)">
+        <div>
+          <span class="tag">MMA</span>
+          <h3>Khabib & Jon Jones</h3>
+          <p class="icon-desc">Khabib Nurmagomedov stands out for calm discipline, dominant wrestling pressure, and an undefeated mindset. Jon Jones brings sharp fight IQ, adaptability, and championship versatility inside the cage.</p>
+        </div>
+        <div class="icon-footer">
+          <span style="color:var(--primary);">Click to inspect stars →</span>
+          <button class="like-btn" onclick="toggleRespect(event, this)">Respect (0)</button>
+        </div>
+      </div>
+
+      <div class="card icon-card" data-icon-cat="boxing" onclick="selectCategory('boxing', this)">
+        <div>
+          <span class="tag">Boxing</span>
+          <h3>Mike Tyson & GGG</h3>
+          <p class="icon-desc">Mike Tyson inspires through explosive power, fast head movement, and fearless aggression in the ring. Gennady Golovkin reflects heavy pressure, steady footwork, and tough, no-nonsense boxing.</p>
+        </div>
+        <div class="icon-footer">
+          <span style="color:var(--primary);">Click to inspect stars →</span>
+          <button class="like-btn" onclick="toggleRespect(event, this)">Respect (0)</button>
+        </div>
+      </div>
+
+      <div class="card icon-card" data-icon-cat="music" onclick="selectCategory('music', this)">
+        <div>
+          <span class="tag">Music Artists</span>
+          <h3>Lil Peep, NBA YoungBoy & Vten</h3>
+          <p class="icon-desc">Lil Peep and NBA YoungBoy stand out for raw emotion, distinct melodies, and high-output energy in modern music. Vten represents bold Nepali rap and street storytelling that connects close to home.</p>
+        </div>
+        <div class="icon-footer">
+          <span style="color:var(--primary);">Click to inspect stars →</span>
+          <button class="like-btn" onclick="toggleRespect(event, this)">Respect (0)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Individual Star Spotlight Box -->
+    <div class="spotlight-panel" id="star-spotlight">
+      <div>
+        <span class="tag" id="spot-cat">Football Spotlight</span>
+        <h3 id="spot-name" style="font-size:1.55rem;margin-bottom:0.4rem;">Cristiano Ronaldo (CR7)</h3>
+        <p id="spot-bio" style="color:var(--muted);font-size:0.95rem;"></p>
+      </div>
+      <div>
+        <div class="label">Select Individual Icon:</div>
+        <div class="roster-pills" id="star-roster"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision">
+    <h2 class="sec-title">05. Future Career Vision</h2>
+    <p class="sec-sub">Aiming for prestige and stability in Nepal as a Computer Engineer or Doctor.</p>
+    <div class="career-box">
+      <div class="career-switch">
+        <button class="career-opt active" onclick="setCareer('eng', this)">Computer Engineer</button>
+        <button class="career-opt" onclick="setCareer('doc', this)">Doctor</button>
+      </div>
+      <div class="career-grid" id="career-view"></div>
+    </div>
+  </section>
+
+  <section id="console">
+    <h2 class="sec-title">06. Interactive Console</h2>
+    <p class="sec-sub">Click a command to run live checks on my profile, medals, favorites, or next birthday.</p>
+    <div class="term">
+      <div class="term-top">
+        <div class="dots">
+          <span class="dot" style="background:#ef4444"></span>
+          <span class="dot" style="background:#f59e0b"></span>
+          <span class="dot" style="background:#10b981"></span>
+        </div>
+        <span style="color:var(--muted);font-size:0.82rem;">roman_kc.py</span>
+      </div>
+      <div class="term-body">
+        <div class="term-out" id="term-out">>>> Ready. Click a command below.</div>
+        <div class="cmd-row">
+          <button class="cmd" onclick="runCmd('profile')">profile()</button>
+          <button class="cmd" onclick="runCmd('medals')">medals()</button>
+          <button class="cmd" onclick="runCmd('favorites')">favorites()</button>
+          <button class="cmd" onclick="runCmd('bday')">next_birthday()</button>
+          <button class="cmd" onclick="runCmd('random')">random_fact()</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Roman KC • Age 14 • Global Collegiate School (Class 8) • Nepal</p>
+  </footer>
+
+  <script>
+    // 1. Typing Effect
+    const lines = [
+      "Class 8 at Global Collegiate School.",
+      "Coding in HTML & Python.",
+      "14-Medal Athlete: Football, Track, Jump, Badminton & TT.",
+      "Reading Manhwa & Manhua on free days.",
+      "Future Computer Engineer or Doctor in Nepal."
+    ];
+    let li = 0, ci = 0, del = false;
+    const typedEl = document.getElementById("typed");
+
+    function typeStep() {
+      const cur = lines[li];
+      typedEl.textContent = del ? cur.slice(0, --ci) : cur.slice(0, ++ci);
+      let delay = del ? 35 : 70;
+      if (!del && ci === cur.length) {
+        del = true;
+        delay = 1600;
+      } else if (del && ci === 0) {
+        del = false;
+        li = (li + 1) % lines.length;
+        delay = 350;
+      }
+      setTimeout(typeStep, delay);
+    }
+    typeStep();
+
+    // 2. Filter Skills, Sports & Comics
+    function filterCards(cat, btn) {
+      document.querySelectorAll("#interests .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("#interest-grid .card").forEach(c => {
+        c.classList.toggle("hidden", cat !== "all" && c.dataset.cat !== cat);
+      });
+    }
+
+    // 3. Interactive Medal Tally Filter
+    function filterMedals(type, btn) {
+      document.querySelectorAll("#medals .pill").forEach(p => p.classList.remove("active-medal"));
+      btn.classList.add("active-medal");
+      document.querySelectorAll("#medal-grid .card").forEach(c => {
+        const hasMedal = type === "all" || c.dataset.medals.includes(type);
+        c.classList.toggle("hidden", !hasMedal);
+      });
+    }
+
+    // 4. Interactive Celebrities & Artists Spotlight + Respect Counter
+    const starData = {
+      football: [
+        {
+          name: "Cristiano Ronaldo (CR7)",
+          bio: "One of football's greatest goal-scorers, known for unmatched discipline, sprint speed, aerial ability, and clutch performances."
+        },
+        {
+          name: "Paul Pogba",
+          bio: "A creative midfielder admired for long-range passing, technical skill, strength on the ball, and World Cup-winning flair."
+        }
+      ],
+      mma: [
+        {
+          name: "Khabib Nurmagomedov",
+          bio: "Retired undefeated lightweight champion (29-0), respected for relentless grappling control, cardio, and mental toughness."
+        },
+        {
+          name: "Jon Jones",
+          bio: "Known for elite fight IQ, creative striking, range control, and championship dominance across MMA history."
+        }
+      ],
+      boxing: [
+        {
+          name: "Mike Tyson",
+          bio: "Legendary heavyweight champion famous for peek-a-boo head movement, rapid combinations, and knockout power."
+        },
+        {
+          name: "Gennady Golovkin (GGG)",
+          bio: "Celebrated middleweight champion known for iron chin, heavy punches, disciplined ring cutting, and pressure boxing."
+        }
+      ],
+      music: [
+        {
+          name: "Lil Peep",
+          bio: "Blended emo rock melodies with hip-hop beats, creating an emotional and influential sound."
+        },
+        {
+          name: "NBA YoungBoy",
+          bio: "Known for energetic delivery, raw storytelling, and consistent releases that resonate strongly with listeners."
+        },
+        {
+          name: "Vten",
+          bio: "One of Nepal's most influential rap artists, recognized for real-life lyrics, flow, and impact on Nepali hip-hop."
+        }
+      ]
+    };
+
+    const catLabels = {
+      football: "Football Spotlight",
+      mma: "MMA Spotlight",
+      boxing: "Boxing Spotlight",
+      music: "Music Artist Spotlight"
+    };
+
+    function filterIcons(cat, btn) {
+      document.querySelectorAll("#icons .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("#icon-grid .card").forEach(c => {
+        c.classList.toggle("hidden", cat !== "all" && c.dataset.iconCat !== cat);
+      });
+      if (cat !== "all") {
+        const targetCard = document.querySelector(`#icon-grid .card[data-icon-cat="${cat}"]`);
+        selectCategory(cat, targetCard);
+      }
+    }
+
+    function selectCategory(cat, cardEl) {
+      document.querySelectorAll("#icon-grid .card").forEach(c => c.classList.remove("selected"));
+      if (cardEl) cardEl.classList.add("selected");
+
+      const list = starData[cat];
+      const rosterEl = document.getElementById("star-roster");
+      rosterEl.innerHTML = list.map((star, idx) =>
+        `<button class="roster-pill ${idx === 0 ? 'active-star' : ''}" onclick="showStar('${cat}', ${idx}, this)">${star.name}</button>`
+      ).join("");
+
+      showStar(cat, 0);
+    }
+
+    function showStar(cat, index, pillBtn) {
+      if (pillBtn) {
+        document.querySelectorAll("#star-roster .roster-pill").forEach(p => p.classList.remove("active-star"));
+        pillBtn.classList.add("active-star");
+      }
+      const item = starData[cat][index];
+      document.getElementById("spot-cat").textContent = catLabels[cat];
+      document.getElementById("spot-name").textContent = item.name;
+      document.getElementById("spot-bio").textContent = item.bio;
+    }
+
+    function toggleRespect(e, btn) {
+      e.stopPropagation();
+      const liked = btn.classList.toggle("liked");
+      btn.textContent = liked ? "Respected (1)" : "Respect (0)";
+    }
+
+    // Initialize default spotlight
+    selectCategory("football", document.querySelector('#icon-grid .card[data-icon-cat="football"]'));
+
+    // 5. Future Career Switcher
+    const careers = {
+      eng: {
+        title: "Computer Engineer",
+        text: "Builds on my HTML, Python, and computer skills to create software and tech solutions with strong career stability.",
+        note: "In Nepal, computer engineering offers high prestige, modern career growth, and long-term stability."
+      },
+      doc: {
+        title: "Doctor",
+        text: "Combines focus and discipline to treat patients, save lives, and build a respected medical career.",
+        note: "In Nepal, becoming a doctor is one of the most prestigious and trusted professions with strong stability."
+      }
+    };
+
+    function setCareer(key, btn) {
+      if (btn) {
+        document.querySelectorAll(".career-opt").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const d = careers[key];
+      document.getElementById("career-view").innerHTML = `
+        <div>
+          <h3 style="color:var(--primary);font-size:1.5rem;margin-bottom:0.5rem;">${d.title}</h3>
+          <p style="color:var(--muted);">${d.text}</p>
+        </div>
+        <div class="nepal-note">
+          <strong>Why Nepal:</strong>
+          <p style="margin-top:0.3rem;font-size:0.92rem;">${d.note}</p>
+        </div>
+      `;
+    }
+    setCareer("eng");
+
+    // 6. Interactive Console
+    function runCmd(cmd) {
+      const out = document.getElementById("term-out");
+      if (cmd === "profile") {
+        out.textContent = "Name: Roman KC | Age: 14 | DOB: 2012-09-09\nSchool: Global Collegiate School | Class: 8 | Country: Nepal\nSkills: HTML, Python, Computer | Free days: Manhwa & Manhua";
+      } else if (cmd === "medals") {
+        out.textContent = "Total: 3 Gold, 7 Silver, 4 Bronze (14 Medals)\nFootball: 4S | 100m: 1G, 1B | 4x100m: 1G, 1S\nLong Jump: 1G, 2S, 1B | Triple Jump: 1S | Badminton Duo: 1G | TT: 2B";
+      } else if (cmd === "favorites") {
+        out.textContent = "Football: CR7, Pogba\nMMA: Khabib Nurmagomedov, Jon Jones\nBoxing: Mike Tyson, Gennady Golovkin\nMusic: Lil Peep, NBA YoungBoy, Vten";
+      } else if (cmd === "random") {
+        const facts = [
+          "Roman has won medals across 7 different sports and athletic events!",
+          "On free days, Roman reads Manhwa & Manhua after outgrowing anime.",
+          "Roman balances coding in Python/HTML with track sprints and jumps.",
+          "Roman's adult career goals are Computer Engineering or Medicine in Nepal."
+        ];
+        out.textContent = ">>> Random Fact:\n" + facts[Math.floor(Math.random() * facts.length)];
+      } else {
+        const now = new Date();
+        let next = new Date(now.getFullYear(), 8, 9);
+        if (now > next) next.setFullYear(now.getFullYear() + 1);
+        const days = Math.ceil((next - now) / 86400000);
+        out.textContent = `Birth Date: September 9, 2012\nDays until next birthday (Sept 9): ${days} days`;
+      }
+    }
+
+    // 7. Ambient Particle Background
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    const resize = () => {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    };
+    resize();
+    addEventListener("resize", resize);
+
+    const pts = Array.from({ length: 42 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 1,
+      dx: (Math.random() - 0.5) * 0.5,
+      dy: (Math.random() - 0.5) * 0.5
+    }));
+
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(0, 242, 254, 0.35)";
+      pts.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
