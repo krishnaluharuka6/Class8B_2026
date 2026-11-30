@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aakriti Gurung - Portfolio</title>
+
+  <!-- CSS Styling: Controls colors, fonts, and layout -->
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7fb;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #2b4c7e;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Welcome Banner */
+    header {
+      background-color: #3b6998;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+    }
+
+    header p {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #e0ecff;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* White Content Boxes */
+    .card {
+      background-color: white;
+      padding: 25px 30px;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      color: #2b4c7e;
+      border-bottom: 2px solid #e0ecff;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+
+    /* Grid for Cards */
+    .grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      flex: 1;
+      min-width: 220px;
+      background-color: #f0f5fc;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #3b6998;
+    }
+
+    .box h3 {
+      margin-top: 0;
+      color: #2b4c7e;
+    }
+
+    /* Skills Badges */
+    .badge {
+      display: inline-block;
+      background-color: #2b4c7e;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin: 5px 5px 5px 0;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #2b4c7e;
+      color: white;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Links -->
+  <nav>
+    <a href="#about">About Me</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#skills">Skills</a>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header>
+    <h1>Hi! My name is Aakriti Gurung.</h1>
+    <p>Class 8 Student (2026) • Nepal • Creative & Ambitious</p>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- About Me Section -->
+    <section id="about" class="card">
+      <h2>About Me</h2>
+      <p>
+        Hi! My name is Aakriti Gurung, and I live in Nepal. I am currently reading in Class 8 
+        (2026) as I prepare for my Basic Level Examination (BLE). I have many interests, including 
+        crochet, art, public speaking, and staying active. In the future, my goal is to work hard, 
+        build a successful career, and become financially independent and rich!
+      </p>
+    </section>
+
+    <!-- Hobbies & Interests Section -->
+    <section id="hobbies" class="card">
+      <h2>My Hobbies & Interests</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>🧶 Crochet & Art</h3>
+          <p>I love expressing my creativity through crocheting, drawing, and handmade crafts.</p>
+        </div>
+        <div class="box">
+          <h3>🎤 Public Speaking</h3>
+          <p>I enjoy speaking in front of audiences, sharing ideas, and building confidence through speeches.</p>
+        </div>
+        <div class="box">
+          <h3>🏃‍♀️ Sports & Fitness</h3>
+          <p>I stay active with track and field athletics and regular workouts to stay strong and focused.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="card">
+      <h2>School Projects</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>📐 Geometry Area of a Circle</h3>
+          <p>Designed a visual math chart explaining circle formulas and geometry concepts clearly.</p>
+        </div>
+        <div class="box">
+          <h3>🌱 Nutrition & Food Security</h3>
+          <p>Created and presented a conference talk on healthy nutrition and sustainable farming.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="card">
+      <h2>My Achievements</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>🏅 School Sports Meet</h3>
+          <p>Competed in the 400m, 800m, 400m relay, and long jump events at our annual athletics meet.</p>
+        </div>
+        <div class="box">
+          <h3>🎤 Public Speaking & Presentations</h3>
+          <p>Delivered well-researched speeches and presentations in front of classmates and teachers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="card">
+      <h2>My Skills</h2>
+      <span class="badge">Crochet</span>
+      <span class="badge">Art & Creativity</span>
+      <span class="badge">Public Speaking</span>
+      <span class="badge">HTML & CSS</span>
+      <span class="badge">Track & Field</span>
+      <span class="badge">Leadership & Goal-Setting</span>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Created by Aakriti Gurung • Class 8 Portfolio Project • Nepal • 2026</p>
+  </footer>
+
+</body>
+</html>
