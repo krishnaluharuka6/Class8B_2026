@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarambha Sigdel | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080812;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,8,18,0.9);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid #25213d;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #a970ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #b47aff;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 10% 70px;
+    background:
+    radial-gradient(circle at 80% 50%, #34205b55, transparent 35%);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    color: #bd8aff;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    margin: 20px 0;
+}
+
+h1 span {
+    color: #a970ff;
+    text-shadow: 0 0 25px #8c42ff66;
+}
+
+.hero p {
+    color: #b9b6c9;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    background: #9956ed;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 20px #9956ed55;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    background: #b17aff;
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.section-title span {
+    color: #aa72ff;
+}
+
+.about-card, .info-card {
+    background: #121222;
+    padding: 30px;
+    border: 1px solid #30234a;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.about-card p {
+    color: #c0bdd0;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.info-card {
+    text-align: center;
+}
+
+.info-card:hover, .about-card:hover {
+    transform: translateY(-7px);
+    border-color: #a970ff;
+    box-shadow: 0 0 25px #9956ed22;
+}
+
+.info-card .emoji {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: #b98aff;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #aaa7bb;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #9691a8;
+    background: #0e0e1b;
+    border-top: 1px solid #30234a;
+}
+
+footer span {
+    color: #b98aff;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media(max-width: 700px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #101020;
+        padding: 20px;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    section {
+        padding: 80px 7%;
+    }
+
+    .hero {
+        padding: 120px 7% 70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AARAMBHA.</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#interests" onclick="closeMenu()">Interests</a>
+        <a href="#school" onclick="closeMenu()">School</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+
+        <h1>Hi, I'm <span>Aarambha Sigdel</span></h1>
+
+        <p>
+            Student | Dreamer | Future Achiever 🚀
+            <br><br>
+            Welcome to my personal portfolio!
+            Explore my world, my education, and my interests.
+        </p>
+
+        <a href="#about" class="btn">Explore My Portfolio →</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-card">
+        <p>
+            Hello! My name is <b>Aarambha Sigdel</b>.
+            I am a student from Class 8, Section B.
+            I live in Pokhara, Nepal.
+            I study at Global Collegiate School.
+            <br><br>
+            I believe in learning new things, improving
+            my skills, and working towards my dreams.
+            This website is my personal space on the internet!
+        </p>
+    </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+    <h2 class="section-title">My <span>Interests</span></h2>
+
+    <div class="grid">
+        <div class="info-card">
+            <div class="emoji">🎮</div>
+            <h3>Gaming</h3>
+            <p>I enjoy exploring the world of games.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="emoji">💻</div>
+            <h3>Technology</h3>
+            <p>I am interested in computers and technology.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="emoji">📚</div>
+            <h3>Learning</h3>
+            <p>I enjoy learning new things and gaining knowledge.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="emoji">🚀</div>
+            <h3>My Dreams</h3>
+            <p>I want to improve myself and achieve great things.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SCHOOL -->
+<section id="school">
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="grid">
+        <div class="info-card">
+            <div class="emoji">🏫</div>
+            <h3>School</h3>
+            <p>Global Collegiate School</p>
+        </div>
+
+        <div class="info-card">
+            <div class="emoji">🎓</div>
+            <h3>Class</h3>
+            <p>Grade 8 - Section B</p>
+        </div>
+
+        <div class="info-card">
+            <div class="emoji">📍</div>
+            <h3>Country</h3>
+            <p>Nepal</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Designed with 💜 by <span>Aarambha Sigdel</span></p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("open");
+}
+
+function closeMenu() {
+    document.getElementById("nav").classList.remove("open");
+}
+</script>
+
+</body>
+</html>
